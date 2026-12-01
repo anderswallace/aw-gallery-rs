@@ -27,8 +27,8 @@ impl PhotoDb {
         let statement = statement.bind(&[
             JsValue::from_str(id),
             JsValue::from_str(key),
-            JsValue::from(&photo.content_type),
             JsValue::from_str(&photo.filename),
+            JsValue::from(&photo.content_type),
             JsValue::from_str(&photo.camera),
             photo
                 .film
