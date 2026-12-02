@@ -24,12 +24,30 @@ function App() {
       setIsUploadOpen(false);
     }
   };
+
+  const fetchData = async () => {
+    const response = await fetch("/api/photos", {
+      method: "GET",
+    });
+
+    if (!response.ok) {
+      throw new Error("Failed to fetch data");
+    }
+
+    const photos = await response.json();
+
+    console.log("Response is: ", photos);
+  };
+
   return (
     <>
       <div className={styles.contentWrapper}>
         <div className={styles.addPhoto}>
           <Button variant="contained" onClick={() => setIsUploadOpen(true)}>
             Add photo
+          </Button>
+          <Button variant="contained" onClick={fetchData}>
+            Fetch photos
           </Button>
         </div>
 

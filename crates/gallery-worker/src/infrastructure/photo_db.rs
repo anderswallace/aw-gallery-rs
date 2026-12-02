@@ -1,9 +1,23 @@
+use serde::{Deserialize, Serialize};
 use worker::{D1Database, Result, wasm_bindgen::JsValue};
 
 use crate::services::photo_service::PhotoUpload;
 
 pub struct PhotoDb {
     db: D1Database,
+}
+
+#[allow(dead_code)]
+#[derive(Deserialize, Serialize)]
+pub struct PhotoDbRow {
+    pub id: String,
+    pub object_key: String,
+    pub filename: String,
+    pub content_type: String,
+    pub camera: String,
+    pub film: Option<String>,
+    pub uploaded_at: String,
+    pub status: String,
 }
 
 impl PhotoDb {
@@ -54,5 +68,20 @@ impl PhotoDb {
             .await?;
 
         Ok(())
+    }
+
+    pub async fn get_photos(&self) -> Result<Vec<PhotoDbRow>> {
+        let photos = self
+            .db
+            .prepare(
+                "SELECT * FROM photos
+            WHERE status = 'completed'
+            ORDER BY  uploaded_at DESC",
+            )
+            .all()
+            .await?
+            .results::<PhotoDbRow>();
+
+        photos
     }
 }

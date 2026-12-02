@@ -17,6 +17,7 @@ async fn main(req: Request, env: Env, _ctx: Context) -> Result<Response> {
 
     Router::with_data(service)
         .post_async("/api/photos", routes::photos::upload)
+        .get_async("/api/photos", routes::photos::list)
         .get_async("/api/health", routes::health::health)
         .run(req, env)
         .await
