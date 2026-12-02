@@ -75,7 +75,7 @@ export default function UploadModal({
       const formData = new FormData();
       formData.append("camera", cameraValue);
       formData.append("film", filmValue);
-      formData.append("file", compressedFile);
+      formData.append("file", compressedFile, compressedFile.name);
 
       const response = await fetch("/api/photos", {
         method: "POST",

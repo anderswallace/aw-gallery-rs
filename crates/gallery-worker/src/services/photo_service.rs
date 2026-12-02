@@ -1,5 +1,6 @@
 use crate::infrastructure::photo_bucket::PhotoBucket;
 use crate::infrastructure::photo_db::PhotoDb;
+use serde::Serialize;
 use uuid::Uuid;
 use worker::Result;
 
@@ -9,6 +10,17 @@ pub struct PhotoUpload {
     pub camera: String,
     pub film: Option<String>,
     pub bytes: Vec<u8>,
+}
+
+#[derive(Serialize)]
+pub struct PhotoResponse {
+    id: String,
+    image_url: String,
+    filename: String,
+    content_type: String,
+    camera: String,
+    film: Option<String>,
+    uploaded_at: String,
 }
 
 pub struct PhotoService {
@@ -36,5 +48,24 @@ impl PhotoService {
         self.db.mark_completed(&id).await?;
 
         Ok(())
+    }
+
+    pub async fn list(&self) -> Result<Vec<PhotoResponse>> {
+        let photos = self.db.get_photos().await?;
+
+        let response = photos
+            .into_iter()
+            .map(|photo| PhotoResponse {
+                id: photo.id,
+                image_url: format!("https://photos.anders-wallace.com/{}", photo.object_key),
+                filename: photo.filename,
+                content_type: photo.content_type,
+                camera: photo.camera,
+                film: photo.film,
+                uploaded_at: photo.uploaded_at,
+            })
+            .collect();
+
+        Ok(response)
     }
 }

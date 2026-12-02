@@ -1,6 +1,6 @@
 import styles from "./app.module.scss";
 import Button from "@mui/material/Button";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import UploadModal from "./components/UploadModal.tsx";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
@@ -10,9 +10,19 @@ type Notification = {
   message: string;
 };
 
+interface Photo {
+  id: string;
+  image_url: string;
+  filename: string;
+  camera: string;
+  film: string | null;
+  uploaded_at: string;
+}
+
 function App() {
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const [notification, setNotification] = useState<Notification | null>(null);
+  const [photos, setPhotos] = useState<Photo[]>([]);
 
   const handleUploadComplete = (
     result: "success" | "error",
@@ -24,6 +34,29 @@ function App() {
       setIsUploadOpen(false);
     }
   };
+
+  useEffect(() => {
+    async function fetchPhotos() {
+      try {
+        const response = await fetch("/api/photos", {
+          method: "GET",
+        });
+
+        if (!response.ok) {
+          throw new Error("Failed to fetch data");
+        }
+
+        const photos: Photo[] = await response.json();
+
+        setPhotos(photos);
+      } catch (error) {
+        console.error("Error fetching data: ", error);
+      }
+    }
+
+    fetchPhotos();
+  }, []);
+
   return (
     <>
       <div className={styles.contentWrapper}>
@@ -31,6 +64,16 @@ function App() {
           <Button variant="contained" onClick={() => setIsUploadOpen(true)}>
             Add photo
           </Button>
+        </div>
+        <div>
+          {photos.map((photo) => (
+            <img
+              key={photo.id}
+              src={photo.image_url}
+              alt={photo.filename}
+              loading="lazy"
+            />
+          ))}
         </div>
 
         <UploadModal

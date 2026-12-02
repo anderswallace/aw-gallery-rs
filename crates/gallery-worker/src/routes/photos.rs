@@ -34,3 +34,15 @@ pub async fn upload(mut req: Request, ctx: RouteContext<PhotoService>) -> Result
 
     Response::ok("Photo uploaded")
 }
+
+pub async fn list(_req: Request, ctx: RouteContext<PhotoService>) -> Result<Response> {
+    let photo_service = ctx.data;
+
+    match photo_service.list().await {
+        Ok(photos) => Response::from_json(&photos),
+        Err(error) => {
+            worker::console_error!("Failed to retrieve photos: {:?}", error);
+            Response::error("Failed to retrieve photos", 500)
+        }
+    }
+}
