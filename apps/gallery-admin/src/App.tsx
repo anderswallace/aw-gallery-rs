@@ -80,6 +80,7 @@ function App() {
 
         <UploadModal
           isOpen={isUploadOpen}
+          onClose={() => setIsUploadOpen(false)}
           onUploadComplete={handleUploadComplete}
         />
         <Snackbar
