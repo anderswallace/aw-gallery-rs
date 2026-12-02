@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import UploadModal from "./components/UploadModal.tsx";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
+import PhotoImage from "./components/PhotoImage.tsx";
 
 type Notification = {
   severity: "success" | "error";
@@ -65,19 +66,19 @@ function App() {
             Add photo
           </Button>
         </div>
-        <div>
+        <div className={styles.photos}>
           {photos.map((photo) => (
-            <img
+            <PhotoImage
               key={photo.id}
-              src={photo.image_url}
-              alt={photo.filename}
-              loading="lazy"
+              image_url={photo.image_url}
+              filename={photo.filename}
             />
           ))}
         </div>
 
         <UploadModal
           isOpen={isUploadOpen}
+          onClose={() => setIsUploadOpen(false)}
           onUploadComplete={handleUploadComplete}
         />
         <Snackbar

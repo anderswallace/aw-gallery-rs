@@ -10,6 +10,7 @@ import imageCompression from "browser-image-compression";
 
 interface UploadModalProps {
   isOpen: boolean;
+  onClose: () => void;
   onUploadComplete: (result: "success" | "error", message: string) => void;
 }
 
@@ -28,6 +29,7 @@ const VisuallyHiddenInput = styled("input")({
 
 export default function UploadModal({
   isOpen,
+  onClose,
   onUploadComplete,
 }: UploadModalProps) {
   const [cameraValue, setCameraValue] = useState<string | null>(
@@ -105,6 +107,19 @@ export default function UploadModal({
     }
   };
 
+  const handleClose = () => {
+    if (status === "uploading") {
+      return;
+    }
+
+    onClose();
+
+    setCameraValue(cameraOptions[0]);
+    setFilmValue("");
+    setSelectedFile(null);
+    setPreviewUrl("");
+  };
+
   useEffect(() => {
     return () => {
       if (previewUrl) {
@@ -114,7 +129,16 @@ export default function UploadModal({
   }, [previewUrl]);
 
   return (
-    <div className={styles.overlay} data-open={isOpen} inert={!isOpen}>
+    <div
+      className={styles.overlay}
+      data-open={isOpen}
+      inert={!isOpen}
+      onClick={(event) => {
+        if (event.target === event.currentTarget) {
+          handleClose();
+        }
+      }}
+    >
       <div className={styles.modal}>
         <form onSubmit={handleUpload}>
           <div style={{ width: "100%" }}>
@@ -167,7 +191,10 @@ export default function UploadModal({
                 accept=".jpg, .png"
               />
             </Button>
-            <div>
+            <div className={styles.rightButtons}>
+              <Button type="button" variant="outlined" onClick={handleClose}>
+                Cancel
+              </Button>
               <Button
                 type="submit"
                 loading={status === "uploading"}

@@ -69,5 +69,10 @@
       object-fit: contain;
     }
   }
+
+  .rightButtons {
+    display: flex;
+    gap: 0.5rem;
+  }
 }
 
