@@ -4,6 +4,7 @@ import { useState, useEffect } from "react";
 import UploadModal from "./components/UploadModal.tsx";
 import Snackbar from "@mui/material/Snackbar";
 import Alert from "@mui/material/Alert";
+import PhotoImage from "./components/PhotoImage.tsx";
 
 type Notification = {
   severity: "success" | "error";
@@ -19,10 +20,12 @@ interface Photo {
   uploaded_at: string;
 }
 
+const mockPhotos = ["1", "2", "3", "4"];
+
 function App() {
   const [isUploadOpen, setIsUploadOpen] = useState(false);
   const [notification, setNotification] = useState<Notification | null>(null);
-  const [photos, setPhotos] = useState<Photo[]>([]);
+  const [photos, setPhotos] = useState<string[]>([]);
 
   const handleUploadComplete = (
     result: "success" | "error",
@@ -38,7 +41,7 @@ function App() {
   useEffect(() => {
     async function fetchPhotos() {
       try {
-        const response = await fetch("/api/photos", {
+        const response = await fetch("https://picsum.photos/300/200", {
           method: "GET",
         });
 
@@ -46,9 +49,9 @@ function App() {
           throw new Error("Failed to fetch data");
         }
 
-        const photos: Photo[] = await response.json();
+        //const photos: Photo[] = await response.json();
 
-        setPhotos(photos);
+        setPhotos(mockPhotos);
       } catch (error) {
         console.error("Error fetching data: ", error);
       }
@@ -65,13 +68,12 @@ function App() {
             Add photo
           </Button>
         </div>
-        <div>
+        <div className={styles.photos}>
           {photos.map((photo) => (
-            <img
-              key={photo.id}
-              src={photo.image_url}
-              alt={photo.filename}
-              loading="lazy"
+            <PhotoImage
+              key={photo}
+              //image_url={photo.image_url}
+              //filename={photo.filename}
             />
           ))}
         </div>

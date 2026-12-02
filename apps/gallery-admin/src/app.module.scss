@@ -11,5 +11,12 @@ body {
 .addPhoto {
   display: flex;
   justify-content: right;
-  padding: 2rem;
+  padding-bottom: 2rem;
+}
+
+.photos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  width: 100%;
 }
