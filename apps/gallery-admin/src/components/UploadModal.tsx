@@ -191,7 +191,7 @@ export default function UploadModal({
                 accept=".jpg, .png"
               />
             </Button>
-            <div>
+            <div className={styles.rightButtons}>
               <Button type="button" variant="outlined" onClick={handleClose}>
                 Cancel
               </Button>
