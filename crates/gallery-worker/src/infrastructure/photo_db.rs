@@ -71,8 +71,7 @@ impl PhotoDb {
     }
 
     pub async fn get_photos(&self) -> Result<Vec<PhotoDbRow>> {
-        let photos = self
-            .db
+        self.db
             .prepare(
                 "SELECT * FROM photos
             WHERE status = 'completed'
@@ -80,8 +79,6 @@ impl PhotoDb {
             )
             .all()
             .await?
-            .results::<PhotoDbRow>();
-
-        photos
+            .results::<PhotoDbRow>()
     }
 }
